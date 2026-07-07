@@ -1,0 +1,74 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "height": "large",
+        "align": "center",
+        "overlay_opacity": 20,
+        "text_color": "#ffffff",
+        "eyebrow": "New arrivals",
+        "heading": "Effortless pieces for every day",
+        "subtext": "Curated with care. Made to last.",
+        "button_label": "Shop the collection",
+        "button_link": "/collections/all"
+      }
+    },
+    "featured-1": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Bestsellers",
+        "header_align": "center",
+        "products_to_show": 8,
+        "columns_desktop": "4",
+        "layout": "scroll",
+        "view_all": true
+      }
+    },
+    "collection-list": {
+      "type": "collection-list",
+      "blocks": {
+        "c1": { "type": "collection", "settings": {} },
+        "c2": { "type": "collection", "settings": {} },
+        "c3": { "type": "collection", "settings": {} }
+      },
+      "block_order": ["c1", "c2", "c3"],
+      "settings": {
+        "heading": "Shop by category",
+        "columns": "3",
+        "ratio": "portrait",
+        "header_align": "center"
+      }
+    },
+    "featured-2": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "New in",
+        "header_align": "center",
+        "products_to_show": 8,
+        "columns_desktop": "4",
+        "layout": "scroll",
+        "view_all": true
+      }
+    },
+    "image-with-text": {
+      "type": "image-with-text",
+      "settings": {
+        "layout": "image-left",
+        "eyebrow": "Our story",
+        "heading": "Designed to last",
+        "body": "<p>We believe in fewer, better things. Each piece is thoughtfully created with attention to detail and materials that stand the test of time.</p>",
+        "button_label": "About us",
+        "button_link": "/pages/about"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Join our list",
+        "subtext": "New arrivals, exclusive offers, and stories from the studio."
+      }
+    }
+  },
+  "order": ["hero", "featured-1", "collection-list", "featured-2", "image-with-text", "newsletter"]
+}

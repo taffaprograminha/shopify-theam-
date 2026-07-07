@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "details": {
+          "type": "text",
+          "settings": {
+            "heading": "Materials & care",
+            "body": "<p>Add care instructions and material details here.</p>"
+          }
+        },
+        "shipping": {
+          "type": "text",
+          "settings": {
+            "heading": "Shipping & returns",
+            "body": "<p>Free delivery on orders over 60. 30-day returns.</p>"
+          }
+        },
+        "share": { "type": "share", "settings": {} }
+      },
+      "block_order": ["details", "shipping", "share"],
+      "settings": {}
+    },
+    "related": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "You may also like",
+        "products_to_show": 4,
+        "columns_desktop": "4",
+        "view_all": false
+      }
+    }
+  },
+  "order": ["main", "related"]
+}

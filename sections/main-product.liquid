@@ -1,0 +1,129 @@
+<section class="section main-product">
+  <div class="container product-page">
+    <div class="product-page__media">
+      {%- if product.media.size > 0 -%}
+        <div class="product-media" data-media-gallery>
+          {%- for media in product.media -%}
+            <div class="product-media__item{% if forloop.first %} is-active{% endif %}" data-media-id="{{ media.id }}">
+              {%- if media.media_type == 'image' -%}
+                <img src="{{ media | image_url: width: 1200 }}" alt="{{ media.alt | escape }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+              {%- elsif media.media_type == 'video' -%}
+                {{ media | video_tag: controls: true, loop: false }}
+              {%- else -%}
+                {{ media | media_tag: image_size: '1200x' }}
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+
+        {%- if product.media.size > 1 -%}
+          <ul class="product-media__thumbs">
+            {%- for media in product.media -%}
+              <li>
+                <button type="button" data-media-thumb="{{ media.id }}" aria-label="View media {{ forloop.index }}">
+                  <img src="{{ media | image_url: width: 160 }}" alt="" loading="lazy">
+                </button>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+
+    <div class="product-page__info">
+      {%- if settings.card_show_vendor and product.vendor != blank -%}
+        <p class="product-page__vendor">{{ product.vendor }}</p>
+      {%- endif -%}
+
+      <h1 class="product-page__title">{{ product.title }}</h1>
+
+      <div class="product-page__price">
+        {%- render 'price', product: product -%}
+      </div>
+
+      {%- form 'product', product, id: 'product-form', class: 'product-form' -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            <div class="product-form__option">
+              <label>{{ option.name }}</label>
+              <div class="option-values">
+                {%- for value in option.values -%}
+                  <label class="option-value">
+                    <input type="radio" name="option-{{ option.position }}" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %} data-option-index="{{ forloop0.index0 }}">
+                    <span>{{ value }}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endfor -%}
+
+          <select name="id" class="visually-hidden" data-variant-select>
+            {%- for variant in product.variants -%}
+              <option value="{{ variant.id }}"{% if variant == product.selected_or_first_available_variant %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>
+                {{ variant.title }} - {{ variant.price | money }}
+              </option>
+            {%- endfor -%}
+          </select>
+        {%- endunless -%}
+
+        <div class="product-form__quantity">
+          <label for="qty">{{ 'products.product.quantity' | t }}</label>
+          <input type="number" name="quantity" id="qty" value="1" min="1">
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--large product-form__submit" {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>
+          {%- if product.selected_or_first_available_variant.available -%}
+            {{ 'products.product.add_to_cart' | t }}
+          {%- else -%}
+            {{ 'products.product.sold_out' | t }}
+          {%- endif -%}
+        </button>
+      {%- endform -%}
+
+      {%- if product.description != blank -%}
+        <div class="product-page__description rte">
+          {{ product.description }}
+        </div>
+      {%- endif -%}
+
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'text' -%}
+            <div class="product-page__block rte" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}<h3>{{ block.settings.heading }}</h3>{%- endif -%}
+              {{ block.settings.body }}
+            </div>
+          {%- when 'share' -%}
+            <div class="product-page__share" {{ block.shopify_attributes }}>
+              <span>{{ 'products.product.share' | t }}:</span>
+              <a href="https://www.facebook.com/sharer.php?u={{ shop.url }}{{ product.url }}" target="_blank" rel="noopener">Facebook</a>
+              <a href="https://twitter.com/share?url={{ shop.url }}{{ product.url }}&text={{ product.title | url_encode }}" target="_blank" rel="noopener">Twitter</a>
+              <a href="https://pinterest.com/pin/create/button/?url={{ shop.url }}{{ product.url }}&media={{ product.featured_image | image_url: width: 800 }}&description={{ product.title | url_encode }}" target="_blank" rel="noopener">Pinterest</a>
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product info",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text block",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Details" },
+        { "type": "richtext", "id": "body", "label": "Body", "default": "<p>Add product details here.</p>" }
+      ]
+    },
+    { "type": "share", "name": "Share buttons", "settings": [] }
+  ]
+}
+{% endschema %}

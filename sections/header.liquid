@@ -1,0 +1,98 @@
+<header class="site-header site-header--{{ section.settings.layout }}{% if section.settings.sticky %} site-header--sticky{% endif %}">
+  <div class="container site-header__inner">
+    <button class="site-header__menu-toggle" type="button" aria-label="{{ 'general.accessibility.menu' | t }}" data-menu-toggle>
+      <span></span><span></span><span></span>
+    </button>
+
+    {% if section.settings.layout == 'center' %}
+      <nav class="site-nav site-nav--left" aria-label="Primary">
+        <ul>
+          {%- for link in linklists[section.settings.menu].links limit: 5 -%}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+
+      <a class="site-header__logo" href="{{ routes.root_url }}">
+        {% if section.settings.logo != blank %}
+          <img src="{{ section.settings.logo | image_url: width: 400 }}" width="{{ section.settings.logo_width }}" alt="{{ shop.name | escape }}">
+        {% else %}
+          <span class="site-header__logo-text">{{ shop.name }}</span>
+        {% endif %}
+      </a>
+
+      <div class="site-header__actions">
+        {% if section.settings.show_search %}
+          <a href="{{ routes.search_url }}" aria-label="{{ 'general.search.search' | t }}">{% render 'icon-search' %}</a>
+        {% endif %}
+        {% if section.settings.show_account %}
+          <a href="{{ routes.account_url }}" aria-label="{{ 'customer.account.title' | t }}">{% render 'icon-user' %}</a>
+        {% endif %}
+        <a href="{{ routes.cart_url }}" class="site-header__cart" aria-label="{{ 'general.cart.title' | t }}">
+          {% render 'icon-bag' %}
+          <span class="site-header__cart-count" data-cart-count>{{ cart.item_count }}</span>
+        </a>
+      </div>
+    {% else %}
+      <a class="site-header__logo" href="{{ routes.root_url }}">
+        {% if section.settings.logo != blank %}
+          <img src="{{ section.settings.logo | image_url: width: 400 }}" width="{{ section.settings.logo_width }}" alt="{{ shop.name | escape }}">
+        {% else %}
+          <span class="site-header__logo-text">{{ shop.name }}</span>
+        {% endif %}
+      </a>
+      <nav class="site-nav site-nav--center" aria-label="Primary">
+        <ul>
+          {%- for link in linklists[section.settings.menu].links -%}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+      <div class="site-header__actions">
+        {% if section.settings.show_search %}<a href="{{ routes.search_url }}">{% render 'icon-search' %}</a>{% endif %}
+        {% if section.settings.show_account %}<a href="{{ routes.account_url }}">{% render 'icon-user' %}</a>{% endif %}
+        <a href="{{ routes.cart_url }}" class="site-header__cart">{% render 'icon-bag' %}<span class="site-header__cart-count" data-cart-count>{{ cart.item_count }}</span></a>
+      </div>
+    {% endif %}
+  </div>
+
+  <nav class="site-nav-mobile" aria-hidden="true" data-mobile-menu>
+    <button class="site-nav-mobile__close" type="button" data-menu-close aria-label="{{ 'general.accessibility.close' | t }}">&times;</button>
+    <ul>
+      {%- for link in linklists[section.settings.menu].links -%}
+        <li>
+          <a href="{{ link.url }}">{{ link.title }}</a>
+          {%- if link.links.size > 0 -%}
+            <ul>
+              {%- for child in link.links -%}
+                <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "select", "id": "layout", "label": "Layout",
+      "options": [
+        { "value": "center", "label": "Nav left, logo center" },
+        { "value": "logo-left", "label": "Logo left, nav center" }
+      ],
+      "default": "center"
+    },
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "range", "id": "logo_width", "label": "Logo width (px)", "min": 60, "max": 240, "step": 10, "default": 140 },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true },
+    { "type": "checkbox", "id": "show_search", "label": "Show search icon", "default": true },
+    { "type": "checkbox", "id": "show_account", "label": "Show account icon", "default": true }
+  ]
+}
+{% endschema %}

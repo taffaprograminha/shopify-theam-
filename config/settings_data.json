@@ -1,0 +1,32 @@
+{
+  "current": {
+    "color_background": "#ffffff",
+    "color_text": "#111111",
+    "color_muted": "#6b6b6b",
+    "color_border": "#e6e6e6",
+    "color_accent": "#111111",
+    "color_accent_text": "#ffffff",
+    "color_sale": "#a3272c",
+    "font_heading": "assistant_n7",
+    "font_body": "assistant_n4",
+    "heading_scale": 100,
+    "body_scale": 100,
+    "page_width": 1400,
+    "spacing_sections": 60,
+    "card_image_ratio": "square",
+    "card_show_vendor": false,
+    "card_show_second_image": true,
+    "card_show_quick_add": true,
+    "social_instagram": "",
+    "social_facebook": "",
+    "social_tiktok": "",
+    "social_pinterest": ""
+  },
+  "presets": {
+    "Default": {
+      "color_background": "#ffffff",
+      "color_text": "#111111",
+      "color_accent": "#111111"
+    }
+  }
+}

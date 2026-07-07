@@ -1,0 +1,17 @@
+{%- liquid
+  assign target = product | default: variant
+  assign price = target.price | default: 0
+  assign compare = target.compare_at_price
+  assign on_sale = false
+  if compare > price
+    assign on_sale = true
+  endif
+-%}
+<div class="price{% if on_sale %} price--on-sale{% endif %}">
+  {%- if on_sale -%}
+    <span class="price__sale">{{ price | money }}</span>
+    <span class="price__compare"><s>{{ compare | money }}</s></span>
+  {%- else -%}
+    <span class="price__regular">{{ price | money }}</span>
+  {%- endif -%}
+</div>

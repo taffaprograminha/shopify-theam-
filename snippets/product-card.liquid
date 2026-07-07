@@ -1,0 +1,44 @@
+{%- liquid
+  assign ratio_class = 'ratio-' | append: settings.card_image_ratio
+  assign second_image = product.images[1]
+-%}
+<article class="product-card">
+  <a href="{{ product.url }}" class="product-card__link">
+    <div class="product-card__media {{ ratio_class }}">
+      {%- if product.featured_image -%}
+        <img class="product-card__image product-card__image--primary"
+             src="{{ product.featured_image | image_url: width: 600 }}"
+             alt="{{ product.featured_image.alt | default: product.title | escape }}"
+             loading="lazy" width="600" height="600">
+        {%- if settings.card_show_second_image and second_image -%}
+          <img class="product-card__image product-card__image--secondary"
+               src="{{ second_image | image_url: width: 600 }}"
+               alt="{{ product.title | escape }}" loading="lazy">
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+
+      {%- if product.compare_at_price > product.price -%}
+        <span class="product-card__badge product-card__badge--sale">{{ 'products.product.on_sale' | t }}</span>
+      {%- elsif product.available == false -%}
+        <span class="product-card__badge">{{ 'products.product.sold_out' | t }}</span>
+      {%- endif -%}
+    </div>
+
+    <div class="product-card__info">
+      {%- if settings.card_show_vendor and product.vendor != blank -%}
+        <p class="product-card__vendor">{{ product.vendor }}</p>
+      {%- endif -%}
+      <h3 class="product-card__title">{{ product.title }}</h3>
+      {%- render 'price', product: product -%}
+    </div>
+  </a>
+
+  {%- if settings.card_show_quick_add and product.available -%}
+    <form method="post" action="{{ routes.cart_add_url }}" class="product-card__quick-add">
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      <button type="submit" class="btn btn--outline btn--small">Quick add</button>
+    </form>
+  {%- endif -%}
+</article>

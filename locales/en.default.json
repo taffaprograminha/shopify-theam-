@@ -1,0 +1,86 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "menu": "Menu",
+      "next": "Next",
+      "previous": "Previous",
+      "loading": "Loading..."
+    },
+    "search": {
+      "search": "Search",
+      "placeholder": "Search our store"
+    },
+    "cart": {
+      "title": "Your cart",
+      "empty": "Your cart is empty",
+      "subtotal": "Subtotal",
+      "checkout": "Check out",
+      "continue_shopping": "Continue shopping",
+      "remove": "Remove",
+      "quantity": "Quantity"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "social": {
+      "share": "Share",
+      "share_on_facebook": "Share on Facebook",
+      "share_on_twitter": "Tweet on Twitter",
+      "share_on_pinterest": "Pin on Pinterest"
+    },
+    "newsletter": {
+      "email": "Email",
+      "success": "Thanks for subscribing",
+      "button": "Subscribe"
+    },
+    "404": {
+      "title": "Page not found",
+      "subtext": "The page you were looking for does not exist.",
+      "link": "Continue shopping"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "on_sale": "Sale",
+      "from_price_html": "From {{ price }}",
+      "quantity": "Quantity",
+      "vendor": "Vendor",
+      "sku": "SKU",
+      "description": "Description",
+      "share": "Share"
+    },
+    "facets": {
+      "filter_and_sort": "Filter and sort",
+      "filter_by": "Filter",
+      "sort_by": "Sort by",
+      "clear_all": "Clear all",
+      "apply": "Apply",
+      "results_count": "{{ count }} products"
+    }
+  },
+  "collections": {
+    "general": {
+      "view_all": "View all",
+      "no_matches": "No products found"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Account",
+      "login": "Log in",
+      "logout": "Log out",
+      "register": "Create account"
+    }
+  },
+  "footer": {
+    "newsletter_title": "Join our list",
+    "newsletter_subtext": "Get updates on new arrivals and exclusive offers.",
+    "payment_methods": "Payment methods"
+  }
+}
